@@ -1,0 +1,13 @@
+var bad0; const src=require('fs').readFileSync(__dirname+'/index.html','utf8').split('<script>')[1].split('</script>')[0];
+const t=new Function(src+';return {Q,grade,official}')(); const {Q,grade,official}=t;
+let bad=[];
+if(Q.length!==100) bad.push('count '+Q.length);
+Q.forEach((q,i)=>{const l=official(q[1]).split('|'),n=q[2]||1;
+  l.forEach((a,k)=>{const pick=[a,...l.filter((_,j)=>j!==k)].slice(0,n);
+    for(const s of [pick.join(', '),pick.join(' and ').toUpperCase(),pick.map(x=>x.replace(/\s*\([^)]*\)/g,'').trim()).join(', ')]) if(!grade(i,s)) bad.push([i+1,s])});
+  if(n>1&&grade(i,l[0]))bad.push(['one only',i+1]);
+  if(grade(i,'banana')||grade(i,'')||grade(i,l.slice(0,n).join(', ')+' banana'))bad.push(['junk',i+1]);});
+const c=[[75,'free the slaves',1],[76,'frees the slaves',1],[77,'fight for womens rights',1],[35,'advise the president',1],[75,'free the slave owners',0],[7,'twenty-seven',1],[18,'one hundred',1],[21,'four hundred and thirty five',1],[63,'july 4th 1776',1],[57,'between eighteen and twenty-six',1],[94,'washington dc',1],[9,'life and life',0],[36,'secretary of health and human services and attorney general',1],[81,'italy germany and japan',1],[81,'japan and germany',0],[78,'world war one',1],[99,'July 4, 1776',0],[63,'1776',0]];
+c.forEach(([n,s,e])=>{if(grade(n-1,s)!==!!e)bad.push(['case',n,s])});
+console.log(official('GOV',new Date(2026,11,31)),official('GOV',new Date(2027,0,5)),official('SPEAKER',new Date(2027,0,2)));
+console.log(bad.length,JSON.stringify(bad));

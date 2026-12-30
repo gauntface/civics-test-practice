@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Civics Test Practice</title>
+<meta name="claude:search" content="A practice quiz for the 2008 version of the U.S. naturalization civics test. Type an answer to each question and see whether it is correct. Practice all 100 questions in random order, or take a mock interview with a pass or fail result.">
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1c1d21;--mute:#62646c;--line:#dcdad3;--accent:#23407a;--on:#fff;--ok:#1d6b3c;--okbg:#e5f3e9;--no:#a3232f;--nobg:#fbe9ea}
+@media (prefers-color-scheme:dark){:root{--bg:#141519;--card:#1d1f25;--ink:#ecedf0;--mute:#a0a3ad;--line:#343741;--accent:#9db8f2;--on:#10182b;--ok:#8fd6a8;--okbg:#17301f;--no:#ffa4ac;--nobg:#3a1a1f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:620px;margin:0 auto;padding:24px 16px 48px}h1{font-size:1.5rem;margin:0 0 4px}h2{font-size:1.3rem;line-height:1.35;margin:0 0 16px}
+.m{color:var(--mute);font-size:.9rem}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:16px}
+button{font:inherit;font-weight:600;border:1px solid var(--accent);border-radius:8px;padding:10px 16px;background:var(--accent);color:var(--on);cursor:pointer}
+button.alt{background:transparent;color:var(--accent)}
+input{font:inherit;width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.top{display:flex;justify-content:space-between;gap:8px;color:var(--mute);font-size:.9rem}
+.fb{border-radius:8px;padding:12px 14px;margin-top:14px}.ok{background:var(--okbg);color:var(--ok)}.no{background:var(--nobg);color:var(--no)}
+.fb strong{display:block;font-size:1.1rem}ul{margin:6px 0 0;padding-left:20px}a{color:var(--accent)}.count{align-items:center;justify-content:space-between}
+</style></head><body><main id="app"></main>
+<script>
+/* Question, accepted answers split by |, number required. Parentheses = optional. */
+const Q=[
+["What is the supreme law of the land?","the Constitution"],
+["What does the Constitution do?","sets up the government|defines the government|protects basic rights of Americans"],
+["The idea of self-government is in the first three words of the Constitution. What are these words?","We the People"],
+["What is an amendment?","a change (to the Constitution)|an addition (to the Constitution)"],
+["What do we call the first ten amendments to the Constitution?","the Bill of Rights"],
+["What is one right or freedom from the First Amendment?","speech|religion|assembly|press|petition the government"],
+["How many amendments does the Constitution have?","27"],
+["What did the Declaration of Independence do?","announced our independence (from Great Britain)|declared our independence (from Great Britain)|said that the United States is free (from Great Britain)"],
+["What are two rights in the Declaration of Independence?","life|liberty|pursuit of happiness",2],
+["What is freedom of religion?","You can practice any religion, or not practice a religion|practice any religion, or not practice a religion"],
+["What is the economic system in the United States?","capitalist economy|market economy"],
+["What is the “rule of law”?","Everyone must follow the law|Leaders must obey the law|Government must obey the law|No one is above the law"],
+["Name one branch or part of the government.","Congress|legislative|President|executive|the courts|judicial"],
+["What stops one branch of government from becoming too powerful?","checks and balances|separation of powers"],
+["Who is in charge of the executive branch?","the President"],
+["Who makes federal laws?","Congress|Senate and House (of Representatives)|(U.S.) legislature|national legislature"],
+["What are the two parts of the U.S. Congress?","Senate|House (of Representatives)",2],
+["How many U.S. Senators are there?","100"],
+["We elect a U.S. Senator for how many years?","6"],
+["Who is one of your state’s U.S. Senators now?","(Alex) Padilla|(Adam) Schiff"],
+["The House of Representatives has how many voting members?","435"],
+["We elect a U.S. Representative for how many years?","2"],
+["Name your U.S. Representative.","(Lateefah) Simon"],
+["Who does a U.S. Senator represent?","all people of the state"],
+["Why do some states have more Representatives than other states?","(because of) the state’s population|(because) they have more people|(because) some states have more people"],
+["We elect a President for how many years?","4"],
+["In what month do we vote for President?","November"],
+["What is the name of the President of the United States now?","(Donald) (J.) Trump"],
+["What is the name of the Vice President of the United States now?","(JD) Vance|James David Vance"],
+["If the President can no longer serve, who becomes President?","the Vice President"],
+["If both the President and the Vice President can no longer serve, who becomes President?","the Speaker of the House"],
+["Who is the Commander in Chief of the military?","the President"],
+["Who signs bills to become laws?","the President"],
+["Who vetoes bills?","the President"],
+["What does the President’s Cabinet do?","advises the President"],
+["What are two Cabinet-level positions?",["Agriculture","Commerce","Defense","Education","Energy","Health and Human Services","Homeland Security","Housing and Urban Development","the Interior","Labor","State","Transportation","the Treasury","Veterans Affairs"].map(s=>"Secretary of "+s).join("|")+"|Attorney General|Vice President",2],
+["What does the judicial branch do?","reviews laws|explains laws|resolves disputes (disagreements)|resolves disagreements|decides if a law goes against the Constitution"],
+["What is the highest court in the United States?","the Supreme Court"],
+["How many justices are on the Supreme Court?","9"],
+["Who is the Chief Justice of the United States now?","(John) (G.) Roberts (Jr.)"],
+["Under our Constitution, some powers belong to the federal government. What is one power of the federal government?","to print money|to declare war|to create an army|to make treaties|print money|declare war|create an army|make treaties"],
+["Under our Constitution, some powers belong to the states. What is one power of the states?","provide schooling and education|provide protection (police)|provide safety (fire departments)|give a driver’s license|approve zoning and land use"],
+["Who is the Governor of your state now?","GOV"],
+["What is the capital of your state?","Sacramento"],
+["What are the two major political parties in the United States?","Democratic (Party)|Republican (Party)",2],
+["What is the political party of the President now?","Republican (Party)"],
+["What is the name of the Speaker of the House of Representatives now?","SPEAKER"],
+["There are four amendments to the Constitution about who can vote. Describe one of them.","Citizens 18 and older (can vote)|You don’t have to pay (a poll tax) to vote|Any citizen can vote|Women and men can vote|A male citizen of any race (can vote)"],
+["What is one responsibility that is only for United States citizens?","serve on a jury|vote in a federal election"],
+["Name one right only for United States citizens.","vote in a federal election|run for federal office"],
+["What are two rights of everyone living in the United States?","freedom of expression|freedom of speech|freedom of assembly|freedom to petition the government|freedom of religion|the right to bear arms",2],
+["What do we show loyalty to when we say the Pledge of Allegiance?","the United States|the flag"],
+["What is one promise you make when you become a United States citizen?","give up loyalty to other countries|defend the Constitution and laws of the United States|obey the laws of the United States|serve in the U.S. military (if needed)|serve (do important work for) the nation (if needed)|be loyal to the United States"],
+["How old do citizens have to be to vote for President?","18 (and older)"],
+["What are two ways that Americans can participate in their democracy?","vote|join a political party|help with a campaign|join a civic group|join a community group|give an elected official your opinion on an issue|call Senators and Representatives|publicly support or oppose an issue or policy|run for office|write to a newspaper",2],
+["When is the last day you can send in federal income tax forms?","April 15"],
+["When must all men register for the Selective Service?","(at) (age) 18|between 18 and 26"],
+["What is one reason colonists came to America?","freedom|political liberty|religious freedom|economic opportunity|practice their religion|escape persecution"],
+["Who lived in America before the Europeans arrived?","American Indians|Native Americans"],
+["What group of people was taken to America and sold as slaves?","Africans|people from Africa"],
+["Why did the colonists fight the British?","(because of) high taxes (taxation without representation)|taxation without representation|(because) the British army stayed in their houses (boarding, quartering)|(because) they didn’t have self-government"],
+["Who wrote the Declaration of Independence?","(Thomas) Jefferson"],
+["When was the Declaration of Independence adopted?","July 4, 1776"],
+["There were 13 original states. Name three.","New Hampshire|Massachusetts|Rhode Island|Connecticut|New York|New Jersey|Pennsylvania|Delaware|Maryland|Virginia|North Carolina|South Carolina|Georgia",3],
+["What happened at the Constitutional Convention?","The Constitution was written|The Founding Fathers wrote the Constitution"],
+["When was the Constitution written?","1787"],
+["The Federalist Papers supported the passage of the U.S. Constitution. Name one of the writers.","(James) Madison|(Alexander) Hamilton|(John) Jay|Publius"],
+["What is one thing Benjamin Franklin is famous for?","U.S. diplomat|oldest member of the Constitutional Convention|first Postmaster General of the United States|writer of “Poor Richard’s Almanac”|started the first free libraries"],
+["Who is the “Father of Our Country”?","(George) Washington"],
+["Who was the first President?","(George) Washington"],
+["What territory did the United States buy from France in 1803?","the Louisiana Territory|Louisiana"],
+["Name one war fought by the United States in the 1800s.","War of 1812|Mexican-American War|Civil War|Spanish-American War"],
+["Name the U.S. war between the North and the South.","the Civil War|the War between the States"],
+["Name one problem that led to the Civil War.","slavery|economic reasons|states’ rights"],
+["What was one important thing that Abraham Lincoln did?","freed the slaves (Emancipation Proclamation)|Emancipation Proclamation|saved (or preserved) the Union|saved the Union|preserved the Union|led the United States during the Civil War"],
+["What did the Emancipation Proclamation do?","freed the slaves|freed slaves in the Confederacy|freed slaves in the Confederate states|freed slaves in most Southern states"],
+["What did Susan B. Anthony do?","fought for women’s rights|fought for civil rights"],
+["Name one war fought by the United States in the 1900s.","World War I|World War II|Korean War|Vietnam War|(Persian) Gulf War"],
+["Who was President during World War I?","(Woodrow) Wilson"],
+["Who was President during the Great Depression and World War II?","(Franklin) (D.) Roosevelt"],
+["Who did the United States fight in World War II?","Japan|Germany|Italy",3],
+["Before he was President, Eisenhower was a general. What war was he in?","World War II"],
+["During the Cold War, what was the main concern of the United States?","Communism"],
+["What movement tried to end racial discrimination?","civil rights (movement)"],
+["What did Martin Luther King, Jr. do?","fought for civil rights|worked for equality for all Americans"],
+["What major event happened on September 11, 2001, in the United States?","Terrorists attacked the United States"],
+["Name one American Indian tribe in the United States.","Cherokee|Navajo|Sioux|Chippewa|Choctaw|Pueblo|Apache|Iroquois|Creek|Blackfeet|Seminole|Cheyenne|Arawak|Shawnee|Mohegan|Huron|Oneida|Lakota|Crow|Teton|Hopi|Inuit"],
+["Name one of the two longest rivers in the United States.","Missouri (River)|Mississippi (River)"],
+["What ocean is on the West Coast of the United States?","Pacific (Ocean)"],
+["What ocean is on the East Coast of the United States?","Atlantic (Ocean)"],
+["Name one U.S. territory.","Puerto Rico|U.S. Virgin Islands|American Samoa|Northern Mariana Islands|Guam"],
+["Name one state that borders Canada.","Maine|New Hampshire|Vermont|New York|Pennsylvania|Ohio|Michigan|Minnesota|North Dakota|Montana|Idaho|Washington|Alaska"],
+["Name one state that borders Mexico.","California|Arizona|New Mexico|Texas"],
+["What is the capital of the United States?","Washington, D.C."],
+["Where is the Statue of Liberty?","New York (Harbor)|Liberty Island|New Jersey|near New York City|on the Hudson (River)"],
+["Why does the flag have 13 stripes?","(because) there were 13 original colonies|(because) the stripes represent the original colonies"],
+["Why does the flag have 50 stars?","(because) there is one star for each state|(because) each star represents a state|(because) there are 50 states"],
+["What is the name of the national anthem?","The Star-Spangled Banner"],
+["When do we celebrate Independence Day?","July 4|4th of July"],
+["Name two national U.S. holidays.","New Year’s Day|Martin Luther King, Jr. Day|Presidents’ Day|Memorial Day|Juneteenth|Independence Day|Labor Day|Columbus Day|Veterans Day|Thanksgiving|Christmas",2]
+];
+
+/* Officials who change in January 2027, chosen by the viewer's date */
+function official(kind,now=new Date()){
+  if(kind==="GOV")return now>=new Date(2027,0,4)?"(Xavier) Becerra":"(Gavin) Newsom";
+  if(kind==="SPEAKER")return now>=new Date(2027,0,3)?"(Hakeem) Jeffries":"(Mike) Johnson|James Michael Johnson";
+  return kind;
+}
+
+const U={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19},
+T={twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
+/* Tenses of the verbs on the cards count as the same word */
+const VERBS="free frees freed,fight fights fought,advise advises advised,announce announces announced,declare declares declared,say says said,set sets,define defines defined,protect protects protected,work works worked,save saves saved,preserve preserves preserved,lead leads led,review reviews reviewed,explain explains explained,resolve resolves resolved,decide decides decided,attack attacks attacked,start starts started,stay stays stayed,write writes wrote written,give gives gave,obey obeys obeyed,serve serves served,defend defends defended,provide provides provided,approve approves approved";
+const BASE={};for(const g of VERBS.split(",")){const f=g.split(" ");for(const x of f)BASE[x]=f[0];}
+function norm(s){
+  let w=s.toLowerCase().replace(/[’‘'.]/g,"").replace(/&/g," and ").replace(/(\d)(st|nd|rd|th)\b/g,"$1")
+    .replace(/[^a-z0-9]+/g," ").trim().split(" ").filter(x=>x&&!/^(the|a|an)$/.test(x)).map(x=>BASE[x]||x);
+  const out=[];
+  for(let i=0;i<w.length;){
+    let n=null,x=w[i];
+    if(x in T){n=T[x];i++;if(w[i] in U&&U[w[i]]>0&&U[w[i]]<10)n+=U[w[i++]];}
+    else if(x in U){n=U[x];i++;}
+    if(n===null){out.push(x);i++;continue;}
+    if(w[i]==="hundred"){n*=100;i++;let j=w[i]==="and"?i+1:i,m=null;
+      if(w[j] in T){m=T[w[j++]];if(w[j] in U&&U[w[j]]<10)m+=U[w[j++]];}else if(w[j] in U)m=U[w[j++]];
+      if(m!==null){n+=m;i=j;}}
+    out.push(String(n));
+  }
+  return out.join(" ").replace(/\bunited states\b/g,"us").replace(/\bworld war (one|1)\b/g,"world war i").replace(/\bworld war 2\b/g,"world war ii");
+}
+function variants(a){
+  const m=a.match(/\(([^()]*)\)/);
+  if(!m)return [norm(a)];
+  const before=a.slice(0,m.index),after=a.slice(m.index+m[0].length);
+  return [...variants(before+after),...variants(before+m[1]+after)];
+}
+/* Right if the whole input is made of enough different accepted answers, optionally joined by and/or */
+function grade(i,input){
+  const need=Q[i][2]||1,list=official(Q[i][1]).split("|");
+  const forms=list.flatMap((a,id)=>variants(a).map(v=>({w:v.split(" "),id})));
+  const w=norm(input).split(" "),memo=new Set();
+  function walk(p,used){
+    if(p===w.length)return used.size>=need;
+    const key=p+":"+[...used].sort();if(memo.has(key))return false;memo.add(key);
+    if(used.size&&(w[p]==="and"||w[p]==="or")&&walk(p+1,used))return true;
+    return forms.some(f=>f.w.every((t,k)=>w[p+k]===t)&&walk(p+f.w.length,new Set(used).add(f.id)));
+  }
+  return w[0]!==""&&walk(0,new Set());
+}
+
+const PASS=6,ASK=10,WAIT=10,KEY="civics-v1";
+let S=null,timer=null;
+const $=s=>document.querySelector(s),app=typeof document!=="undefined"?$("#app"):null;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const right=()=>S.log.filter(x=>x.ok).length;
+function save(){try{S?localStorage.setItem(KEY,JSON.stringify(S)):localStorage.removeItem(KEY)}catch(e){}}
+function start(mode){const all=shuffle([...Q.keys()]);S={mode,order:mode==="all"?all:all.slice(0,ASK),pos:0,log:[],done:false,draft:""};render();}
+function over(){return S.pos>=S.order.length-1&&S.log.length>S.pos||S.mode==="interview"&&(right()>=PASS||S.log.length-right()>ASK-PASS);}
+/* Card wording, by question number, where the grading list above differs from it */
+const CARD={
+7:"twenty-seven (27)",10:"You can practice any religion, or not practice a religion.",
+16:"Congress|Senate and House (of Representatives)|(U.S. or national) legislature",17:"the Senate and House (of Representatives)",
+18:"one hundred (100)",19:"six (6)",20:"Alex Padilla|Adam Schiff",21:"four hundred thirty-five (435)",22:"two (2)",23:"Lateefah Simon",26:"four (4)",
+28:"Donald J. Trump",29:"JD Vance",37:"reviews laws|explains laws|resolves disputes (disagreements)|decides if a law goes against the Constitution",
+39:"nine (9)",40:"John G. Roberts, Jr.",41:"to print money|to declare war|to create an army|to make treaties",45:"Democratic and Republican",
+48:"Citizens eighteen (18) and older (can vote).|You don’t have to pay (a poll tax) to vote.|Any citizen can vote. (Women and men can vote.)|A male citizen of any race (can vote).",
+54:"eighteen (18) and older",57:"at age eighteen (18)|between eighteen (18) and twenty-six (26)",
+61:"because of high taxes (taxation without representation)|because the British army stayed in their houses (boarding, quartering)|because they didn’t have self-government",
+75:"freed the slaves (Emancipation Proclamation)|saved (or preserved) the Union|led the United States during the Civil War",
+80:"(Franklin) Roosevelt",81:"Japan, Germany, and Italy",
+95:"New York (Harbor)|Liberty Island|Also acceptable: New Jersey, near New York City, and on the Hudson (River)",
+96:"because there were 13 original colonies|because the stripes represent the original colonies",
+97:"because there is one star for each state|because each star represents a state|because there are 50 states",
+99:"July 4"};
+const shown=i=>{if(Q[i][1]==="GOV"||Q[i][1]==="SPEAKER")return [official(Q[i][1]).split("|")[0].replace(/[()]/g,"")];return (CARD[i+1]||Q[i][1]).split("|");};
+const answers=i=>"<ul>"+shown(i).map(a=>"<li>"+esc(a)+"</li>").join("")+"</ul>";
+
+function home(){
+  app.innerHTML=`<h1>Civics Test Practice</h1><div class="m">2008 version of the U.S. naturalization civics test</div>
+  <div class="card"><h2>Mock interview</h2><p>Up to ${ASK} random questions. ${PASS} correct passes. It stops as soon as the result is decided.</p><button id="i">Start interview</button></div>
+  <div class="card"><h2>All questions</h2><p>All ${Q.length} questions in random order.</p><button id="a">Start all ${Q.length}</button></div>
+  <p class="m">Capital letters and punctuation are ignored, “a”, “an” and “the” are optional, and so are words shown in parentheses. So is verb tense (“free” or “freed”). Spelling and wording must otherwise match the cards. State answers are for Berkeley, CA. Officials’ names were checked December 30, 2026; confirm them at <a href="https://www.uscis.gov/citizenship/testupdates">uscis.gov/citizenship/testupdates</a> before your interview.</p>`;
+  $("#i").onclick=()=>start("interview");$("#a").onclick=()=>start("all");
+}
+function render(){
+  clearInterval(timer);
+  save();
+  if(!S)return home();
+  if(S.done)return results();
+  const i=S.order[S.pos],r=S.log[S.pos],need=Q[i][2]||1;
+  app.innerHTML=`<div class="top"><span>Question ${S.pos+1} of ${S.order.length}</span><span>${right()} correct, ${S.log.length-right()} wrong</span></div>
+  <div class="card"><h2>${esc(Q[i][0])}</h2>
+  <form id="f"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="true" aria-label="Your answer" placeholder="${need>1?"Separate answers with commas":"Your answer"}" value="${esc(r?r.said:S.draft)}" ${r?"readonly":""}>
+  ${r?"":'<div class="row"><button>Check answer</button></div>'}</form>
+  <div aria-live="polite">${r?`<div class="fb ${r.ok?"ok":"no"}"><strong>${r.ok?"Correct":"Wrong"}</strong>${i===16||i===44||i===80?"Answer:":need>1?`Any ${need} of:`:"Accepted:"}${answers(i)}</div>`:""}</div>
+  ${r&&!r.stay?`<div class="row count"><span id="count" class="m"></span><button type="button" class="alt" id="stay">Stay on this question</button></div>`:""}</div>
+  <div class="row"><button class="alt" id="q">${S.mode==="all"?"Finish now":"Quit"}</button>${r?`<button form="f">${over()?"See results":"Next question"}</button>`:""}</div>`;
+  const box=$("#ans");box.focus();box.oninput=()=>{S.draft=box.value;save();};
+  const next=()=>{if(over())S.done=true;else{S.pos++;S.draft="";}render();};
+  $("#f").onsubmit=e=>{e.preventDefault();
+    if(r)return next();
+    if(!box.value.trim())return;S.log.push({i,said:box.value,ok:grade(i,box.value)});render();};
+  if(r&&!r.stay){
+    const end=Date.now()+WAIT*1000,label=over()?"Results":"Next question";
+    const tick=()=>{const left=Math.ceil((end-Date.now())/1000);if(left<=0)next();else $("#count").textContent=`${label} in ${left}…`;};
+    tick();timer=setInterval(tick,200);
+    $("#stay").onclick=()=>{r.stay=true;render();};
+  }
+  $("#q").onclick=()=>{if(S.mode==="all"&&S.log.length)S.done=true;else S=null;render();};
+}
+function results(){
+  const n=right(),miss=S.log.filter(x=>!x.ok),iv=S.mode==="interview";
+  app.innerHTML=`<h1>Results</h1><div class="fb ${iv?(n>=PASS?"ok":"no"):"card"}"><strong>${iv?(n>=PASS?"Pass":"Fail"):`${n} of ${S.log.length} correct`}</strong>${iv?`${n} correct out of ${S.log.length} asked. ${PASS} needed.`:`${Math.round(100*n/S.log.length)}% of the questions you answered.`}</div>
+  <div class="row"><button id="again">${iv?"New interview":"Start over"}</button><button class="alt" id="h">Home</button></div>
+  ${miss.map(x=>`<div class="card"><b>${esc(Q[x.i][0])}</b><div class="m">You said: ${esc(x.said)}</div>${answers(x.i)}</div>`).join("")}`;
+  $("#again").onclick=()=>start(S.mode);$("#h").onclick=()=>{S=null;render();};
+}
+if(app){
+  const boot=d=>{try{S=d&&d.S!==undefined?d.S:JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}render();};
+  window.claude?.hot?.snapshot(()=>({S}));
+  window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script></body></html>
