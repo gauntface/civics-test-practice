@@ -11,3 +11,4 @@ const c=[[75,'free the slaves',1],[76,'frees the slaves',1],[77,'fight for women
 c.forEach(([n,s,e])=>{if(grade(n-1,s)!==!!e)bad.push(['case',n,s])});
 console.log(official('GOV',new Date(2026,11,31)),official('GOV',new Date(2027,0,5)),official('SPEAKER',new Date(2027,0,2)));
 console.log(bad.length,JSON.stringify(bad));
+process.exitCode=bad.length?1:0;

@@ -15,6 +15,10 @@ Open `index.html` in a browser. There is no build step.
 
 Checks the grading rules.
 
+## Deploy
+
+Each push to `main` runs the tests and publishes `index.html` to GitHub Pages at https://civics.gaunt.dev.
+
 ## Keeping answers current
 
 State and district answers assume Berkeley, CA (12th district). Officials were checked on December 30, 2026. The Speaker and Governor switch by date on January 3 and 4, 2027; the Speaker answer after that assumes Hakeem Jeffries is elected. Confirm names at https://www.uscis.gov/citizenship/testupdates.
